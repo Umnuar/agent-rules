@@ -1,5 +1,7 @@
 # AI Software Engineering Rules (Global)
 
+[🇻🇳 Tiếng Việt](README.vi.md) | **English**
+
 A host-agnostic global rule set for AI coding agents — one file, synced across **Claude Code**, **Codex CLI**, and **Gemini CLI**. Written after several rounds of cross-model review (Claude, Codex, Antigravity) to remove internal conflicts, dead rules, and host-specific bloat.
 
 ## Why
