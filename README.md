@@ -12,7 +12,7 @@ Global rules for AI coding agents: one shared core, plus a short section for eac
 | `agents/claude.md` | Modes that skip prompts, plan mode, subagents, memory |
 | `agents/codex.md` | Approval requests, sandbox failures, limits on follow-up work |
 | `agents/gemini.md` | Confirmation dialogs and YOLO mode, places where the default workflow differs from the core |
-| `install.sh` | Combines `core.md` with one agent file and installs the result |
+| `install.sh` | Combines `core.md` with one agent file, and installs or uninstalls the result |
 
 Each agent gets about 8.5 KB of rules. The agent files mainly cover places where that agent's built-in instructions disagree with the core.
 
@@ -20,9 +20,13 @@ Each agent gets about 8.5 KB of rules. The agent files mainly cover places where
 
 ## Install
 
+No clone needed. Replace `claude` with `codex`, `gemini`, or `all`:
+
 ```bash
-./install.sh claude        # or: codex, gemini, all
+curl -fsSL https://raw.githubusercontent.com/Umnuar/agent-rules/main/install.sh | bash -s -- claude
 ```
+
+From a clone, run `./install.sh claude` instead. It uses the files in the clone, so your own edits are installed.
 
 | Agent | Destination | Folder override |
 |---|---|---|
@@ -30,7 +34,7 @@ Each agent gets about 8.5 KB of rules. The agent files mainly cover places where
 | Codex CLI | `~/.codex/AGENTS.md` | `CODEX_HOME` |
 | Gemini CLI | `~/.gemini/GEMINI.md` | `GEMINI_CLI_HOME` |
 
-On Windows, run it from Git Bash. To see the combined rules without installing, run `./install.sh --print claude`.
+On Windows, run it from Git Bash. To see the combined rules without installing, put `--print` before the agent name.
 
 What the script does to an existing file:
 
@@ -38,7 +42,15 @@ What the script does to an existing file:
 - It saves a timestamped `.bak` copy next to the file before changing it.
 - It replaces an unmodified copy of the old `RULES.md`. If you edited that copy, it stops and asks you to remove the old rules first.
 
-To update, pull this repository and run the script again. Edit `core.md` or `agents/*.md`, not the installed block.
+To update, run the same command again. To change the rules, edit `core.md` or `agents/*.md` in a clone, not the installed block.
+
+## Uninstall
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/Umnuar/agent-rules/main/install.sh | bash -s -- --uninstall claude
+```
+
+From a clone, run `./install.sh --uninstall claude`. This removes only the rules, after saving a `.bak` copy, and keeps your own notes. If the file held nothing else, the file is removed too. The `.bak` copies stay until you delete them.
 
 **Antigravity:** Google moved free and Google AI Pro/Ultra accounts from Gemini CLI to [Antigravity CLI](https://antigravity.google/docs/cli/gcli-migration). Its [rules page](https://antigravity.google/docs/rules/) lists `~/.gemini/GEMINI.md` as an always-active global file, so the `gemini` install should cover it. This repository has not tested that.
 

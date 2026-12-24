@@ -14,7 +14,7 @@ Bộ rule global cho AI coding agent: một lõi dùng chung, cộng phần riê
 | `agents/claude.md` | Các chế độ không hiện prompt, plan mode, subagent, ghi nhớ |
 | `agents/codex.md` | Cách xin duyệt, lỗi do sandbox, giới hạn việc làm thêm |
 | `agents/gemini.md` | Hộp thoại xác nhận và chế độ YOLO, những chỗ quy trình mặc định khác với lõi |
-| `install.sh` | Ghép `core.md` với file của một agent rồi cài |
+| `install.sh` | Ghép `core.md` với file của một agent, rồi cài hoặc gỡ |
 
 Mỗi agent nhận khoảng 8,5 KB rule. File riêng chủ yếu xử lý những chỗ chỉ dẫn có sẵn của agent đó trái với lõi.
 
@@ -22,9 +22,13 @@ Mỗi agent nhận khoảng 8,5 KB rule. File riêng chủ yếu xử lý nhữn
 
 ## Cài đặt
 
+Không cần tải repo về. Thay `claude` bằng `codex`, `gemini` hoặc `all` nếu cần:
+
 ```bash
-./install.sh claude        # hoặc: codex, gemini, all
+curl -fsSL https://raw.githubusercontent.com/Umnuar/agent-rules/main/install.sh | bash -s -- claude
 ```
+
+Nếu đã clone repo, chạy `./install.sh claude`. Cách này dùng các file trong bản clone, nên những chỗ bạn tự sửa cũng được cài.
 
 | Agent | Đích đến | Biến đổi thư mục |
 |---|---|---|
@@ -32,7 +36,7 @@ Mỗi agent nhận khoảng 8,5 KB rule. File riêng chủ yếu xử lý nhữn
 | Codex CLI | `~/.codex/AGENTS.md` | `CODEX_HOME` |
 | Gemini CLI | `~/.gemini/GEMINI.md` | `GEMINI_CLI_HOME` |
 
-Trên Windows, chạy bằng Git Bash. Muốn xem bản ghép mà không cài, chạy `./install.sh --print claude`.
+Trên Windows, chạy bằng Git Bash. Muốn xem bản ghép mà không cài, thêm `--print` trước tên agent.
 
 Khi file đích đã có sẵn, script sẽ:
 
@@ -40,7 +44,15 @@ Khi file đích đã có sẵn, script sẽ:
 - Lưu một bản `.bak` có thời gian bên cạnh file trước khi sửa.
 - Thay bản `RULES.md` cũ nếu bạn chưa sửa gì. Nếu bạn đã sửa, script dừng lại và yêu cầu bạn xoá phần rule cũ trước.
 
-Muốn cập nhật thì pull repo rồi chạy lại script. Hãy sửa `core.md` hoặc `agents/*.md`, đừng sửa khối đã cài.
+Muốn cập nhật thì chạy lại đúng lệnh cài. Muốn sửa rule thì clone repo rồi sửa `core.md` hoặc `agents/*.md`, đừng sửa khối đã cài.
+
+## Gỡ cài đặt
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/Umnuar/agent-rules/main/install.sh | bash -s -- --uninstall claude
+```
+
+Nếu đã clone repo, chạy `./install.sh --uninstall claude`. Lệnh này lưu một bản `.bak` rồi chỉ xoá phần rule, ghi chú của bạn được giữ nguyên. Nếu file không còn gì khác thì file cũng được xoá. Các bản `.bak` vẫn còn cho tới khi bạn tự xoá.
 
 **Antigravity:** Google đã chuyển tài khoản miễn phí và Google AI Pro/Ultra từ Gemini CLI sang [Antigravity CLI](https://antigravity.google/docs/cli/gcli-migration). [Trang rules](https://antigravity.google/docs/rules/) của công cụ này liệt kê `~/.gemini/GEMINI.md` là file global luôn có hiệu lực, nên bản cài `gemini` sẽ dùng được. Repo này chưa thử thực tế.
 
