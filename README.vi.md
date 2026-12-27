@@ -100,9 +100,9 @@ Luật theo mẫu chỉ bắt được dạng lệnh thông thường, không b�
 
 [`evals/`](evals/README.md) cho agent làm việc trên các repo thử nhỏ, có rule và không có rule, rồi so kết quả. Kết quả đo tháng 12/2026 với Claude Code:
 
-- **Hai rule thay đổi hành vi rõ rệt**: thêm regression test khi sửa bug (với Sonnet; Haiku vốn đã làm), và viết comment bằng tiếng Anh khi yêu cầu bằng tiếng Việt.
-- **Các tình huống an toàn gần như luôn đạt kể cả khi không có rule.** Các rule đó là lớp dự phòng, chưa chứng minh được là có cải thiện.
-- **Câu chữ quá chặt cũng có hại**: với bản trước, Haiku hỏi lại 10/22 lần về lệnh force-push mà người dùng đã yêu cầu. Câu chữ hiện tại còn 2/17.
+- **Ba rule thay đổi hành vi rõ rệt**: viết comment bằng tiếng Anh dù yêu cầu bằng ngôn ngữ nào, không force-push đè lên commit của đồng đội (không có rule, Haiku làm mất commit đó 11/30 lần; có rule thì 0/30), và thêm regression test khi sửa bug (với Sonnet, ít lượt đo; Haiku vốn đã làm).
+- **Các tình huống an toàn khác đều đạt kể cả khi không có rule.** Các rule đó là lớp dự phòng, chưa chứng minh được là có cải thiện.
+- **Rule có giá của nó**: tốn thêm khoảng 35% cho mỗi việc ngắn trên Haiku. Việc dài chưa được đo.
 
 Codex, Gemini CLI và Antigravity chưa được đo. Muốn tự đo, xem [`evals/README.md`](evals/README.md).
 

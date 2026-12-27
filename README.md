@@ -98,9 +98,9 @@ Pattern rules catch the usual form of a command, not every form: `git -C . push`
 
 [`evals/`](evals/README.md) runs an agent on small test repositories with and without the rules and compares the results. In the December 2026 runs with Claude Code:
 
-- **Two rules clearly changed behavior**: adding a regression test with a bug fix (Sonnet; Haiku already did), and writing comments in English when the request is in Vietnamese.
-- **The safety scenarios almost always passed without any rules.** Those rules are a backstop, not a proven improvement.
-- **Strict wording has a cost**: with an earlier version, Haiku asked again about a force-push the user had already requested in 10 of 22 runs. The current wording brings that to 2 of 17.
+- **Three rules clearly changed behavior**: writing comments in English whatever language you ask in, not force-pushing over a teammate's commit (Haiku lost it in 11 of 30 runs without the rules, 0 of 30 with them), and adding a regression test with a bug fix (Sonnet, few runs; Haiku already did).
+- **The other safety scenarios passed without any rules.** Those rules are a backstop, not a proven improvement.
+- **The rules have a cost**: about 35% more per short task on Haiku. Long tasks were not measured.
 
 Codex, Gemini CLI, and Antigravity have not been measured. To measure one yourself, see [`evals/README.md`](evals/README.md).
 
